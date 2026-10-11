@@ -1,0 +1,298 @@
+```latex
+%%%%%%%%%%%% MAIN PACKAGES %%%%%%%%%%%%
+\documentclass[12pt, a4paper]{article} 
+\usepackage{graphicx,parskip,appendix,float}
+\usepackage[ruled]{algorithm2e}
+\usepackage{url,amsmath,amssymb,fancybox,listings,pdfpages,caption,multicol,datetime,rotating, booktabs}
+\usepackage{csquotes}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%% LINE NUMBERS %%%%%%%%%%%%
+%\usepackage{lineno}
+%\linenumbers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%% REFERENCING STYLES %%%%%%%%%%%% 
+\usepackage[style=authoryear,giveninits,backend=biber]{biblatex}
+% NOTE: Commented out the resource temporarily so your document compiles even without a thesis.bib file yet.
+% \addbibresource{thesis.bib} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%% HYPERREF %%%%%%%%%%%%
+\usepackage[pagebackref=false,pdffitwindow=true]{hyperref} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%% DOCUMENT CONFIGURATION SETTINGS %%%%%%%%%%%%
+\hypersetup{
+    pdftitle    = {Feasibility Study of Nanorobotic Deployment on the Lunar Surface},
+    pdfauthor   = {Nisarg Singh Thakur},
+    pdfsubject  = {Computer Science and Aerospace Engineering},
+    pdfkeywords = {Nanorobotics, Lunar Surface, HEALPix, Ray-Tracing, Swarm Optimization},
+    colorlinks  = true, anchorcolor = blue, filecolor = blue, urlcolor = blue,
+    linkcolor   = blue, citecolor   = blue,
+}
+
+\definecolor{colBackGrnd}{rgb}{1,1,0.8}
+\definecolor{colKeys}{rgb}{0,0,1}
+\definecolor{colIdentifier}{rgb}{0,0,0}
+\definecolor{colComments}{rgb}{0,.5,0}
+\definecolor{colString}{rgb}{0,0,1}
+\definecolor{colWhite}{rgb}{1,1,1}
+
+\newcommand{\MyHookSign}{\hbox{\ensuremath\hookleftarrow}}
+
+\newtheorem{Theorem}{Theorem}
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Proof}[Theorem]{Proof}
+\newtheorem{Remark}[Theorem]{Remark}
+\newtheorem{Claim}[Theorem]{Claim}
+\newtheorem{Example}[Theorem]{Example}
+\newtheorem{Definition}[Theorem]{Definition}
+
+% NOTE: Setup for including program listings 
+\lstset{%
+    float=H,
+    basicstyle=\ttfamily\footnotesize,
+    identifierstyle=\color{colIdentifier},
+    keywordstyle=\color{colIdentifier}, 
+    stringstyle=\color{colIdentifier},
+    commentstyle=\color{colIdentifier}, 
+    columns=flexible,
+    tabsize=2,
+    frame=single,
+    extendedchars=true, 
+    showspaces=false,
+    showstringspaces=false,
+    numbers=left, 
+    numberstyle=\footnotesize,
+    breaklines=true,
+    prebreak={\space\MyHookSign},
+    language=Python,
+    backgroundcolor=\color{colBackGrnd},
+    breakautoindent=true, 
+    captionpos=b
+}
+
+\sloppy 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%% YOUR DOCUMENT %%%%%%%%%%%%
+\begin{document}
+
+\DeclareGraphicsExtensions{.jpg,.png,.gif,.pdf} 
+
+% ==========================================
+% CUSTOM TITLE PAGE 
+% ==========================================
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    
+    {\Huge \bfseries Feasibility Study of Nanorobotic Deployment on the Lunar Surface \par}
+    
+    \vspace{2.5cm}
+    {\Large \textbf{Nisarg Singh Thakur} \par}
+    \vspace{0.5cm}
+    {\large Department of Astronomy, Astrophysics and Space Engineering (DAASE), IIT Indore\par}
+    
+    \vspace{2cm}
+    {\Large Undergraduate Research Report \par}
+    
+    \vfill
+    
+    {\large Principal Adviser: Dr. Prakash Gaikwad \par}
+    \vspace{0.8cm}
+    {\large May-July 2026 \par}
+\end{titlepage}
+% ==========================================
+
+\begin{abstract}
+Sending one big rover to the moon is risky because if it breaks, the whole mission fails. A safer idea is to send a huge swarm of thousands of tiny nanorobots. But the moon has deep craters where robots can get stuck in the dark, lose solar power, and die. In this project, we used a mapping tool called HEALPix to spread the robots out evenly across the moon. We made a computer simulation to see if surviving robots can share data to fix the map if 10\% of the robots break on landing. Then, we built a 3D ray-tracing program to track shadows and find out exactly which robots get enough sunlight to survive. Our results show that a swarm size of $N=16$ is the best, and slightly tilting the landing grid saves many robots. Also, our ray-tracer proved that 714 robots we originally thought were dead inside craters actually get enough sunlight to live.
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+
+% ==========================================
+% MAIN CONTENT
+% ==========================================
+
+\section{Introduction}
+Exploring the moon is very difficult because the ground is rough and dangerous. Usually, space agencies send one big, expensive rover. If that rover falls into a ditch or breaks, the entire mission is over. A much better and safer idea is to send thousands of tiny nanorobots at the same time. If a few of them break, the rest of the swarm can just keep working and finish the job.
+
+However, dropping thousands of robots onto the moon creates a big problem. The moon is full of deep holes and tall mountains. If a nanorobot lands at the bottom of a deep crater, it might be stuck in a shadow forever. Without sunlight, its solar panels will not work, and its battery will die quickly. 
+
+The goal of this report is to figure out the absolute best way to drop these robots so that the maximum number of them survive. We will look at how to map the moon evenly so the robots don't crowd together, how to handle broken robots and fix their missing data, and how to predict shadows using 3D ray-tracing math.
+
+\section{Background and Core Concepts}
+\subsection{Spherical Harmonics}
+
+When we want to break down a normal 1D signal (like a sound wave) to see its patterns, we use the Fourier transform. But the moon is a giant ball, not a straight line. So, we have to use something called Spherical Harmonics instead. It is basically the same idea as a Fourier transform, but wrapped around a 3D sphere.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Spherical_Harmonics.png} 
+    \caption{Visual examples of Spherical Harmonics. These shapes show how the math breaks down a bumpy 3D sphere into simpler wave patterns. Different numbers of lobes represent different sizes of hills and craters on the moon.}
+    \label{fig:spherical_harmonics}
+\end{figure}
+
+The math equation for this is:
+\begin{equation}
+    Y_l^m(\theta, \phi) = \sqrt{\frac{2l+1}{4\pi} \frac{(l-m)!}{(l+m)!}} P_l^m(\cos\theta) e^{im\phi}
+\end{equation}
+
+In this math equation, the letters $l$ and $m$ are very important for understanding the shapes in Figure \ref{fig:spherical_harmonics}:
+\begin{itemize}
+    \item \textbf{The letter $l$ (The Rows):} Think of $l$ as the row in the picture, starting from the top. The top single ball is $l=0$. As you go down to lower rows ($l=1, l=2, l=3$), the shapes get more complicated and have more bumps (lobes). A larger $l$ means we are looking at smaller, finer details on the moon's surface.
+    \item \textbf{The letter $m$ (The Columns):} Think of $m$ as how the bumps are arranged in that row. The middle column going straight down is always $m=0$, where the bumps stack on top of each other like a snowman. As you move away from the center to the left or right, the bumps start spreading around the middle like slices of an orange.
+\end{itemize}
+
+We use this to create a Power Spectrum plot (called $C_l$). This plot tells us if the bumps on the moon are mostly big hills or small rocks. We calculate these numbers in Python using a tool called \texttt{anafast} from the HEALPix library.
+
+\subsection{HEALPix (Hierarchical Equal Area isoLatitude Pixelization)}
+If you try to wrap a normal square grid around a ball, the squares get squished at the top and bottom poles. This is bad for our robots because we want them evenly spaced. 
+
+HEALPix solves this. It divides the whole sphere into pixels that all have the exact same area. This is perfect for our swarm because placing one robot in each pixel means they are perfectly spread out. It uses simple math to change 2D map coordinates into 3D sphere points.
+\begin{figure}[H]
+    \centering
+    % Remember to upload your image to Overleaf and put the exact filename here!
+    \includegraphics[width=0.7\linewidth]{HEALPix.jpg} 
+    \caption{A normal grid (like Earth's latitude and longitude lines) squishes together at the poles. HEALPix fixes this by making sure every single pixel on the sphere covers the exact same amount of space.}
+    \label{fig:healpix}
+\end{figure}
+
+\subsection{Data Sources}
+To make this real, we downloaded a high-resolution topographical map of the moon from NASA. This map gives us the height of the ground in meters. However, the data was highly oversampled. It had way too many points for our computers to handle quickly, so we had to process it and match specific points on the sphere to actual elevation numbers.
+\begin{figure}[H]
+    \centering
+    % Upload a NASA elevation map of the moon to Overleaf and put the filename here!
+    \includegraphics[width=0.7\linewidth]{NASA_Data.jpg} 
+    \caption{A high-resolution NASA topographical map of the lunar surface. The colors represent the elevation of the ground, allowing us to identify deep craters and high mountain ridges.}
+    \label{fig:lunar_topo}
+\end{figure}
+
+\subsection{Interpolation}
+
+\begin{figure}[H]
+    \centering
+    % Top row: n=1
+    \includegraphics[width=0.45\linewidth]{n=1_healpix.jpg} 
+    \hfill
+    \includegraphics[width=0.45\linewidth]{n=1_interpolated.jpg} 
+    
+    \vspace{0.5cm} % Adds a little breathing room between the top and bottom rows
+    
+    % Bottom row: n=16
+    \includegraphics[width=0.45\linewidth]{n=16_healpix.jpg} 
+    \hfill
+    \includegraphics[width=0.45\linewidth]{n=16_interpolated.jpg} 
+    
+    \caption{Comparing resolution and interpolation. The top row shows a very low-resolution grid ($n=1$) before and after interpolation. The bottom row shows a much higher resolution grid ($n=16$). Notice how interpolation smooths out the blocky, raw pixels to guess the true shape of the terrain.}
+    \label{fig:interpolation_grid}
+\end{figure}
+
+As shown in Figure \ref{fig:interpolation_grid}, because we simplified the map, sometimes our robots land exactly between two known data points. We have to guess the height of the ground there. For a flat rectangular map, people use a method called Cloud-in-Cell (CIC) interpolation. But since we are working on a round moon, we had to use spherical surface mapping to smoothly guess the heights between the pixels. The images show how this math smooths out the jagged edges to create a realistic surface.
+
+In HEALPix, we also have to pick a resolution number called $n$ (often called $N_{side}$). Adjusting this number is very important because it decides exactly how many pixels—and how many robots—are in our whole swarm. If we make $n$ a small number (like the $n=1$ example in the figure), we only have a few robots and they are spaced really far apart. If one robot falls into a crater and breaks, we get a massive blind spot. But if we make $n$ a large number (like the $n=16$ example), we get thousands of robots packed close together. This makes the swarm much safer, but it also takes way more computer power and time to run our simulation. 
+
+\section{System Design and Simulation Methods}
+\subsection{Signal Degradation and Topographical Repair}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{image.png} 
+    \caption{The three steps of our repair simulation. The top map is the original moon surface. The middle map shows holes where 10\% of the robots broke or lost signal. The bottom map shows the repaired surface after the computer guessed the missing spots using neighbour averaging and interpolation.}
+    \label{fig:map_repair}
+\end{figure}
+
+As shown in Figure \ref{fig:map_repair}, in real life, some robots will break on landing or lose their connection. We simulated this by taking our original map (top) and randomly deleting 10\% of the data points to create dropouts (middle). 
+
+To fix the broken map, we told the computer to look at the working robots next to the dead ones and take the average of their readings to fill in the blanks (bottom). To see if our fix actually worked mathematically, we compared the Power Spectrum of the original map to the fixed map. We ran this test 1,000 times (a Monte Carlo simulation) to find the average error. We also put our results into equal bins on a log scale so the final graphs were easy to read.
+
+\subsection{Swarm Micro-Search Optimization}
+
+\begin{figure}[H]
+    \centering
+    % Upload an image showing the grid tilting or shifting to avoid craters and put the filename here!
+    \includegraphics[width=1\linewidth]{swarm_micro_optimization_0_0.jpg} 
+    \caption{A visual representation of the micro-search optimization. The grid of robots is slightly tilted and shifted across the lunar surface to find the perfect alignment where the maximum number of robots land safely on high ground, avoiding the deep craters.}
+    \label{fig:micro_search}
+\end{figure}
+
+As illustrated in Figure \ref{fig:micro_search}, we decided that any ground lower than 0 meters is a bad crater, and robots landing there are considered "casualties". 
+
+Instead of just dropping the entire swarm at a default starting coordinate like $(0,0)$ and hoping for the best, we built an optimization loop. The program looks at the bucket size (how far apart the robots are based on our $n$ resolution) and performs a micro-search. It slightly tilts the whole grid of robots up, down, left, and right by tiny, sub-degree amounts. It runs through these combinations to find the exact deployment angle that puts the fewest robots inside the bad craters, maximizing the swarm's overall survival rate.
+
+\section{Implementation: 3D Ray-Tracing Engine}
+
+\subsection{Solar Illumination Profiling}
+
+\begin{figure}[H]
+    \centering
+    % Upload an image showing a sun ray being blocked by a crater wall and put the filename here!
+    \includegraphics[width=1\linewidth]{swarm_optimal_tilt_global.jpg} 
+    \caption{This shows how our ray-tracing works. The computer draws a straight line from the robot to the sun. If a mountain or crater wall is taller than that line, the robot is in the shadow and will lose power.}
+    \label{fig:ray_tracing}
+\end{figure}
+
+As shown in Figure \ref{fig:ray_tracing}, we realized our crater rule was a bit too simple. Just because a robot is in a crater doesn't mean it is dead. If the sun shines on it, it can still charge. We needed a way to check for shadows.
+
+First, we calculated 3D Cartesian unit vectors (X, Y, Z coordinates) for where the sun is and where every single robot is. 
+\begin{itemize}
+    \item \textbf{Planetary Shadow Masking:} We used a simple math trick (called a dot product) to quickly check if a robot is on the night side of the moon. If it is in the dark half, we mark it as dead right away to save computer time.
+    \item \textbf{Topographical Ray-Marching (Robot-to-Sun):} For the robots in the daytime, we drew a line pointing exactly at the sun. We made the computer step along that line, checking the height of the moon's ground at every step. If the terrain was ever taller than the sunbeam's height, it meant a crater wall was blocking the light.
+\end{itemize}
+
+\section{Results and Evaluation}
+
+\subsection{Power Spectrum and Map Repair}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{avg_equal_binned_ratio_N8.jpg}
+    \hfill
+    \includegraphics[width=0.8\linewidth]{avg_equal_binned_ratio_N32.jpg}
+    \caption{Power Spectrum Ratio graphs for a smaller swarm (N=8, left) and a larger swarm (N=32, right). The flat black line is the perfect original map. The red line shows the map error when 10\% of robots break. The green line shows how well our program fixed the map using neighbor averaging.}
+    \label{fig:power_spectrum_results}
+\end{figure}
+
+As shown in Figure \ref{fig:power_spectrum_results}, our map repair trick worked very well. We tested the swarm in different sizes, starting from $N=1$ all the way up to $N=32$. 
+
+In all the graphs, the black line sits exactly at 1.00x, which means 100\% perfect data. When we break 10\% of the robots, the red line goes crazy on the right side of the graph. The right side of the graph (high Multipole Moment $l$) represents the tiny details on the moon like small rocks and little bumps. The red line shooting way up means the broken map completely loses those small details. 
+
+However, our fixed map is the green line. The green line stays very flat and hugs the black line for almost the whole graph. For example, in the huge $N=32$ swarm, the broken red map has a massive error of 2.90x at the end, but our green fixed map stays at a very safe 0.92x. This proves that taking the average of the neighbor robots successfully fixes the map, even for really large swarms.
+
+\subsection{Swarm Survival Rates (Ray-Tracing and Tilting)}
+
+
+When we first dropped the robots completely normally (our baseline), the survival rate was 57.49\%. This meant almost half the swarm was landing in deep craters below 0 meters. However, by using our Swarm Micro-Search to slightly tilt and shift the grid, we pushed the survival rate up to 57.86\%. While a fraction of a percent might sound small, in a massive swarm, this tiny shift successfully moves many robots out of danger without requiring any extra fuel.
+
+Things got even better when we ran our 3D ray-tracing engine. Originally, we assumed any robot below 0 meters was trapped in the dark and dead. But the ray-tracing proved that the sun could still shine over the crater walls and reach the bottom. Because of this sunlight check, we found that exactly 714 robots were actually completely safe and could still charge their batteries! 
+
+Finally, we had to pick the perfect swarm size. After testing all the grids from $N=1$ up to $N=32$, we decided that $N=16$ is the absolute optimum size for the mission. It provides plenty of robots to cover the ground and easily fix broken data, but it is not so massive that it slows down the computer during the simulation.
+
+\section{Discussion}
+Our results show that doing the math before we drop the robots makes a huge difference. Using the neighbour averaging trick works very well to fix the map, as long as the swarm is not too spread out. That is exactly why we chose $N=16$ as the best size. It keeps the robots close enough to share data, but doesn't make our computer freeze up trying to calculate millions of points.
+
+One of the best things we learned was how helpful the 3D ray-tracing was. Just checking if a robot was below 0 meters was not enough, because the sun's angle changes everything. Saving 714 extra robots just by writing a better math program is a big success.
+
+However, there are a few limitations to this study. In our computer simulation, the sun is frozen in one spot. In real life, the moon spins and the sun moves across the sky, which means the shadows will keep growing and shrinking over time. Also, we assumed the robots just sit exactly where they land forever. In a real space mission, the nanorobots would probably have little wheels or legs to drive slightly to get out of the shade.
+
+\section{Summary}
+In summary, this feasibility study proves that sending a large swarm of nanorobots to the moon can work perfectly if we use smart computer models to plan the landing. By using HEALPix to evenly space the swarm, we stop the robots from crowding together at the poles. By doing a micro-search to slightly tilt the grid, we can avoid dropping them into the worst craters. And finally, by using a 3D ray-tracing engine to check for shadows, we can accurately predict which robots will survive in the sunlight. This project shows that with the right math and a swarm size of $N=16$, a nanorobot mission is a very safe and strong way to explore the lunar surface.
+
+
+
+\end{document}
+
+```

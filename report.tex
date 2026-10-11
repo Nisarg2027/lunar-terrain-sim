@@ -1,0 +1,202 @@
+%%%%%%%%%%%% MAIN PACKAGES %%%%%%%%%%%%
+\documentclass[12pt, a4paper]{article} 
+\usepackage{graphicx,parskip,appendix,float,tabularx,array}
+\usepackage[ruled]{algorithm2e}
+\usepackage{url,amsmath,amssymb,fancybox,listings,pdfpages,caption,multicol,datetime,rotating, booktabs}
+\usepackage{csquotes}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%% HYPERREF %%%%%%%%%%%%
+\usepackage[pagebackref=false,pdffitwindow=true]{hyperref} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%% DOCUMENT CONFIGURATION SETTINGS %%%%%%%%%%%%
+\hypersetup{
+    pdftitle    = {Summer Internship Report - Nisarg Singh Thakur},
+    pdfauthor   = {Nisarg Singh Thakur},
+    pdfsubject  = {Computer Science and Aerospace Engineering},
+    colorlinks  = true, anchorcolor = blue, filecolor = blue, urlcolor = blue,
+    linkcolor   = blue, citecolor   = blue,
+}
+
+\sloppy 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%% YOUR DOCUMENT %%%%%%%%%%%%
+\begin{document}
+
+% ==========================================
+% TITLE PAGE 
+% ==========================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\Large \textbf{INTERNSHIP REPORT} \par}
+    
+    \vspace{1cm}
+    % If you have the SGSITS logo, uncomment the line below and upload the logo file.
+    % \includegraphics[width=0.3\linewidth]{sgsits_logo.jpg} \par
+    {\large \textbf{SHRI G. S. INSTITUTE OF TECHNOLOGY \& SCIENCE, INDORE} \par}
+    \vspace{0.5cm}
+    {\large \textbf{Session 2026-27} \par}
+    
+    \vspace{2cm}
+    
+    {\Huge \bfseries Feasibility Study of Nanorobotic Deployment on the Lunar Surface \par}
+    
+    \vspace{1.5cm}
+    {\Large \textbf{Indian Institute of Technology (IIT) Indore} \par}
+    {\large \textbf{Project Duration:} May 18, 2026 -- July 18, 2026 \par}
+    
+    \vspace{2cm}
+    
+    \begin{minipage}[t]{0.45\textwidth}
+        \begin{flushleft} \large
+            \emph{Submitted To:}\\
+            \textbf{[Insert Professor/HOD Name]} \\
+            Department of CSE \\
+            SGSITS, Indore
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \begin{flushright} \large
+            \emph{Submitted By:}\\
+            \textbf{Nisarg Singh Thakur} \\
+            B.Tech Final Year (CSE) \\
+            [Insert Enrollment/Roll No.]
+        \end{flushright}
+    \end{minipage}
+
+    \vfill
+    {\large Under the Guidance of: \par}
+    {\large \textbf{Dr. Prakash Gaikwad} \par}
+    {\large Chief Faculty Mentor, DAASE, IIT Indore \par}
+\end{titlepage}
+
+\newpage
+% ==========================================
+% CERTIFICATE & OFFER LETTER SECTION
+% ==========================================
+\section*{Supporting Documents}
+\addcontentsline{toc}{section}{Supporting Documents}
+
+\subsection*{1. Internship Completion Certificate}
+\textit{Attached below is the official certificate of completion provided by the Alumni and Corporate Relations (ACR) Office at IIT Indore.}
+
+\begin{figure}[H]
+    \centering
+    % You must upload your actual certificate PDF as an image or use pdfpages package to insert it. 
+    % Assuming you convert the PDF to a high-quality JPG or PNG:
+    \includegraphics[width=0.95\linewidth]{Certificate_Mr Nisarg Singh Thakur.pdf} 
+    \caption{Official Internship Completion Certificate from IIT Indore.}
+\end{figure}
+
+\subsection*{2. Offer Letter}
+\textit{(Note for student: Insert your scanned ACR Offer Letter image here before final printing/submission.)}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{offer_letter.jpg} 
+%     \caption{Official Internship Offer Letter.}
+% \end{figure}
+
+\newpage
+% ==========================================
+% DECLARATION & ACKNOWLEDGEMENT
+% ==========================================
+\section*{Declaration}
+\addcontentsline{toc}{section}{Declaration}
+I, Nisarg Singh Thakur, student of Bachelor of Technology in Computer Science and Engineering at Shri G. S. Institute of Technology \& Science (SGSITS), Indore, hereby declare that this internship report titled "Feasibility Study of Nanorobotic Deployment on the Lunar Surface" is a record of the original work and learning experience gained during my two-month summer internship at IIT Indore from May 18, 2026, to July 18, 2026.
+
+The information presented in this report describes my technical contributions, algorithmic designs, learning experiences, and the knowledge gained under the supervision of Dr. Prakash Gaikwad.
+
+\vspace{1cm}
+\noindent
+\textbf{Date:} \rule{4cm}{0.4pt} \hfill \textbf{Signature:} \rule{4cm}{0.4pt} \\
+\noindent
+\textbf{Place:} Indore, M.P. \hfill \textbf{Nisarg Singh Thakur}
+
+
+\newpage
+\section*{Acknowledgement}
+\addcontentsline{toc}{section}{Acknowledgement}
+I would like to express my sincere gratitude to the Indian Institute of Technology (IIT) Indore and the Department of Astronomy, Astrophysics and Space Engineering (DAASE) for providing me with the opportunity to undertake this research internship and gain practical exposure to computational astrophysics in a premier research environment.
+
+I am especially thankful to my Faculty Mentor, Dr. Prakash Gaikwad, for his continuous guidance, technical support, and encouragement throughout the project. His domain expertise helped me understand how advanced computational algorithms can be applied to solve complex space exploration challenges.
+
+I am also grateful to the faculty members of the Computer Science and Engineering Department at SGSITS, Indore, for providing the strong academic foundation in algorithms, optimization, and programming that helped me execute this project successfully.
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==========================================
+% MAIN REPORT CONTENT
+% ==========================================
+
+\section{Organization Details}
+\textbf{Indian Institute of Technology (IIT) Indore} \\
+\textbf{Department:} Department of Astronomy, Astrophysics and Space Engineering (DAASE) 
+
+IIT Indore is an autonomous statutory organization functioning within the Institute of Technology Act. The Department of Astronomy, Astrophysics and Space Engineering (DAASE) is dedicated to advanced research in space systems, astrophysics, and planetary exploration. It provides a robust, state-of-the-art environment for interdisciplinary computational research, bridging the gap between theoretical physics and applied computer science.
+
+\section{Mentor Information}
+\textbf{Faculty Mentor:} Dr. Prakash Gaikwad \\
+\textbf{Designation:} Faculty, Department of Astronomy, Astrophysics and Space Engineering (DAASE), IIT Indore \\
+\textbf{Role:} Dr. Gaikwad served as the Chief Principal Investigator for this project. He provided vital domain expertise regarding lunar environments, guided the mathematical modeling of the lunar surface using Spherical Harmonics, and supervised the overall software simulation architecture and algorithmic approaches.
+
+\section{Internship Summary}
+This research internship focused on optimizing the deployment of nanorobot swarms on the highly uneven lunar surface to maximize mission survivability. Space agencies typically deploy single, high-cost rovers, carrying a high risk of single-point hardware failure. This project explored a distributed swarm alternative, requiring advanced algorithmic planning to prevent the tiny robots from becoming permanently trapped in dark craters where their solar batteries would die.
+
+Using NASA high-resolution topographical data, a Python-based simulation was developed to deploy thousands of nanorobots. The HEALPix library and Spherical Harmonics were utilized to map the moon into a 3D spherical space, ensuring the robots were spaced perfectly evenly across the terrain. 
+
+A micro-search optimization loop was engineered to test sub-degree tilts of the deployment grid, calculating the mathematically safest landing angles to avoid deep craters. Additionally, a custom 3D ray-tracing engine was built to calculate 3D Cartesian vectors between the sun and the swarm, accurately predicting which robots received enough solar illumination to survive. The simulation successfully proved that a swarm resolution of $N=16$ was the optimal computational balance, and demonstrated that missing terrain data could be accurately reconstructed using neighbor-averaging even with a 10\% robot failure rate.
+
+\section{Learning Outcomes}
+During the two-month tenure, the following technical and professional competencies were achieved:
+\begin{itemize}
+    \item \textbf{Advanced Data Processing:} Gained proficiency in handling and processing heavily oversampled, massive datasets (NASA topographical maps) without exceeding memory constraints in Python.
+    \item \textbf{Mathematical Modeling \& Astrophysics:} Learned to bridge abstract mathematics with real-world engineering constraints by applying Spherical Harmonics and the HEALPix library to convert 2D flat maps into a 3D spherical grid.
+    \item \textbf{Algorithm Design \& Optimization:} Developed a custom Swarm Micro-Search optimization loop to test deployment angles and a 3D ray-marching algorithm to step along vectors for shadow calculation.
+    \item \textbf{Statistical Analysis:} Utilized Monte Carlo simulations (1,000 iterations) to test signal degradation and validate topographical repair techniques using neighbor-averaging interpolation.
+    \item \textbf{Cross-Disciplinary Application:} Successfully applied core Computer Science concepts (time-complexity management, 3D vector math, and optimization loops) to solve complex Aerospace Engineering problems.
+\end{itemize}
+
+\newpage
+\section{Week-wise Internship Detailed Report}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2cm}|>{\raggedright\arraybackslash}p{3.5cm}|X|}
+\hline
+\textbf{Week} & \textbf{Dates} & \textbf{Key Tasks \& Milestones Completed} \\
+\hline
+\textbf{Week 1} & May 18 – May 24 & \textbf{Onboarding \& Literature Review:} Onboarded at DAASE, IIT Indore. Conducted a literature review on nanorobotics in space. Acquired high-resolution lunar topographical data from NASA and set up the Python environment. \\
+\hline
+\textbf{Week 2} & May 25 – May 31 & \textbf{Data Mapping \& HEALPix Integration:} Researched grid squishing issues at planetary poles. Integrated the HEALPix library to divide the lunar sphere into equal-area pixels for uniform robot spacing. \\
+\hline
+\textbf{Week 3} & Jun 1 – Jun 7 & \textbf{Mathematical Terrain Modeling:} Applied Spherical Harmonics to process the oversampled NASA data. Converted discrete elevation points into overlapping 3D continuous wave patterns to generate a power spectrum ($C_l$). \\
+\hline
+\textbf{Week 4} & Jun 8 – Jun 14 & \textbf{Signal Degradation Simulation:} Simulated a 10\% robot dropout casualty rate upon landing. Developed a neighbor-averaging algorithm and utilized spherical surface mapping to interpolate and repair missing data points. \\
+\hline
+\textbf{Week 5} & Jun 15 – Jun 21 & \textbf{Swarm Micro-Search Optimization:} Developed the optimization loop to evaluate bucket size and tilt the landing grid by sub-degree amounts. Shifted the deployment angle to maximize robots landing on safe high ground. \\
+\hline
+\textbf{Week 6} & Jun 22 – Jun 28 & \textbf{3D Ray-Tracing Engine Development:} Calculated 3D Cartesian unit vectors for the sun and the swarm. Implemented planetary shadow masking (dot products) to immediately eliminate night-side robots to save compute time. \\
+\hline
+\textbf{Week 7} & Jun 29 – Jul 5 & \textbf{Solar Illumination Profiling:} Executed topographical ray-marching algorithms to step along the robot-to-sun vector. Identified 714 robots inside deep craters that were safely illuminated by the sun over crater walls. \\
+\hline
+\textbf{Week 8} & Jul 6 – Jul 18 & \textbf{Evaluation \& Final Reporting:} Ran a 1,000-iteration Monte Carlo simulation to plot equal-element binned power spectrum ratios. Determined $N=16$ as the optimal swarm size. Finalized codebase and submitted report. \\
+\hline
+\end{tabularx}
+
+\section{References}
+\begin{enumerate}
+    \item \textbf{HEALPix Framework:} Górski, K. M., et al. "HEALPix: A Framework for High-Resolution Discretization and Fast Analysis of Data Distributed on the Sphere." \textit{The Astrophysical Journal}, 2005.
+    \item \textbf{Lunar Topography Data:} NASA Planetary Data System (PDS) - Lunar Reconnaissance Orbiter (LRO) elevation datasets.
+    \item \textbf{Computational Libraries:} Extensive use of Python libraries including \texttt{healpy} (HEALPix for Python), \texttt{NumPy} for vector mathematics, and \texttt{Matplotlib} for generating power spectrum ratio graphs.
+\end{enumerate}
+
+\end{document}
